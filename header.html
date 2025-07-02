@@ -1,0 +1,92 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+<header class="bg-yellow-600 text-white shadow-md">
+    <div class="max-w-screen-xl mx-auto flex justify-between items-center px-4 py-4">
+        <h1 class="text-lg font-bold">La Maison de la Danse</h1>
+
+        <!-- Menu desktop -->
+        <nav class="hidden md:flex items-center font-medium h-16">
+            <a href="index.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Accueil</a>
+            <a href="a_propos.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                À propos</a>
+            <a href="manifestation.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Manifestation</a>
+            <a href="evenement.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Événement</a>
+            <a href="comite.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Comité</a>
+            <a href="galerie.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Galerie</a>
+            <a href="contact.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Contact</a>
+            <a href="sponsor.html"
+                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
+                Sponsors</a>
+
+            <!-- Formation avec sous-menu -->
+            <div class="relative group h-full">
+                <a href="formation.html"
+                    class="h-full px-4 flex items-center gap-1 transition duration-150 hover:bg-white/20 hover:text-black">
+                    Formation
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+                <div
+                    class="absolute left-0 mt-1 w-48 bg-neutral-800 text-white rounded shadow-lg z-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <a href="cours.html" class="block px-4 py-2 hover:bg-gray-700 font-semibold">Cours</a>
+                    <a href="profs.html" class="block px-4 py-2 hover:bg-gray-700 font-semibold">Prof / animateur</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Burger menu mobile -->
+        <button id="burger" class="md:hidden">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Menu mobile -->
+    <nav id="mobile-menu"
+        class="hidden flex-col bg-white text-black dark:bg-neutral-800 dark:text-white px-4 py-2 md:hidden">
+        <a href="index.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Accueil</a>
+        <a href="a_propos.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">À propos</a>
+        <a href="manifestation.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Manifestation</a>
+        <a href="evenement.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Événement</a>
+        <a href="comite.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Comité</a>
+        <a href="galerie.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Galerie</a>
+        <a href="contact.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Contact</a>
+
+        <!-- Sous-menu Formation mobile -->
+        <button onclick="toggleSubmenu()" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
+            Formation
+        </button>
+        <div id="submenu" class="hidden pl-4">
+            <a href="cours.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Cours</a>
+            <a href="profs.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Prof / animateur</a>
+        </div>
+
+        <a href="sponsor.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Sponsors</a>
+    </nav>
+</header>
+
+<script>
+    document.getElementById('burger').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function toggleSubmenu() {
+        document.getElementById('submenu').classList.toggle('hidden');
+    }
+</script>
