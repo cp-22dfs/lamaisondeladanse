@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manifestation – La Maison de la Danse</title>
+  <script src="https://cdn.tailwindcss.com">
+    
+  </script>
+    <base href="/">
+
+</head>
+<body class="text-neutral-100 bg-black">
+  <div id="site-header"></div>
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-header').outerHTML = html; })
+      .catch(err => console.error('Error loading header:', err));
+  </script>
+  
+<div id="site-footer"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-footer').outerHTML = html; })
+      .catch(err => console.error('Error loading footer:', err));
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Maison de la Danse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::marker {
+            content: none;
+        }
+    </style>
+        <base href="/">
+
+</head>
+
+<body class="bg-neutral-900 text-gray-100">
+
+    <div id="site-header"></div>
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(html => { document.getElementById('site-header').outerHTML = html; })
+            .catch(err => console.error('Error loading header:', err));
+    </script>
+
+    <main class="py-10">
+  <section class="max-w-7xl mx-auto px-4 mb-6">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Cours pour tous âges, spectacles & événements. Découvrez l’énergie de notre communauté.</h1>
+    <p class="text-neutral-300 mt-2">
+      
+    </p>
+  </section>
+  <section class="max-w-6xl mx-auto px-4">
+    <div id="hero" class="relative overflow-hidden rounded-2xl shadow-2xl bg-neutral-800">
+      <div id="heroTrack" class="flex transition-transform duration-700 ease-out">
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil.jpg" alt="Finale sur scène" class="absolute inset-0 w-full h-full object-cover" loading="eager">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">Spectacle annuel</h2>
+            <p class="text-neutral-200 mt-2">Un moment fort où toutes nos sections se retrouvent sur scène.</p>
+            <a href="galerie.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Voir la galerie
+            </a>
+          </div>
+        </div>
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil2.jpg" alt="Cours enfants" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">Cours enfants & ados</h2>
+            <p class="text-neutral-200 mt-2">Éveil, modern’jazz, hip-hop… du fun et de la technique.</p>
+            <a href="evenement.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Prochains événements
+            </a>
+          </div>
+        </div>
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil3.jpeg" alt="Atelier adulte" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">La Maison de la danse, née de Meladanse</h2>
+            <p class="text-neutral-200 mt-2">Depuis 2004, une aventure humaine portée par la passion de la danse et de la musique.</p>
+            <a href="a_propos.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Découvrir notre histoire
+            </a>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="prevBtn"
+        class="absolute left-3 top-1/2 -translate-y-1/2 size-9 rounded-full bg-black/45 hover:bg-black/60 text-white grid place-items-center">
+        ‹
+      </button>
+      <button type="button" id="nextBtn"
+        class="absolute right-3 top-1/2 -translate-y-1/2 size-9 rounded-full bg-black/45 hover:bg-black/60 text-white grid place-items-center">
+        ›
+      </button>
+      <div id="dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 1"></button>
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 2"></button>
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 3"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const track = document.getElementById('heroTrack');
+  const slides = [...track.children];
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const dots = [...document.querySelectorAll('#dots button')];
+  const hero = document.getElementById('hero');
+
+  let i = 0, timer;
+
+  function goTo(idx) {
+    i = (idx + slides.length) % slides.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.forEach((d, k) => d.dataset.active = (k === i));
+  }
+
+  function next(){ goTo(i + 1); }
+  function prev(){ goTo(i - 1); }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+
+  function start(){ timer = setInterval(next, 3000); }
+  function stop(){ clearInterval(timer); }
+  hero.addEventListener('mouseenter', stop);
+  hero.addEventListener('mouseleave', start);
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft')  prev();
+  });
+  let startX = null;
+  hero.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  hero.addEventListener('touchend', e => {
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    startX = null;
+  });
+
+  goTo(0); start();
+</script>
+<section class="w-full bg-black py-12">
+  <div class="max-w-3xl mx-auto text-center px-4">
+    <h2 class="text-2xl md:text-3xl font-bold text-amber-400">
+      Danser, c'est vivre
+    </h2>
+    <p class="mt-4 text-neutral-200 leading-relaxed">
+      À la Maison de la Danse, chaque élève trouve sa place. Venez découvrir
+      nos cours, nos professeures passionnées et nos événements qui font vibrer
+      Moutier toute l’année.
+    </p>
+  </div>
+</section>
+
+
+<section id="equipe" class="max-w-6xl mx-auto px-4 md:px-6 mt-10 md:mt-14">
+  <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+    <article class="text-center">
+      <div class="mx-auto size-40 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-lg">
+        <img src="melanie.jpg" alt="Mélanie"
+             class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-amber-400 font-semibold">Mélanie</h3>
+      <p class="text-neutral-300 font-semibold">Scorpiones</p>
+      <p class="mt-5 leading-relaxed text-neutral-200">
+        Mélanie Capelli, animatrice en gériatrie et auxiliaire de santé.
+        Elle fait ses débuts en gymnastique, devient jeune prof de gym
+        et découvre la danse à l’adolescence. Elle intègre un groupe
+        de danse contemporaine…
+      </p>
+
+      <!-- <a href="prof.html#melanie"
+         class="inline-block mt-5 text-sm font-semibold text-neutral-100 hover:text-amber-400 transition-colors">
+        En savoir +
+      </a> -->
+    </article>
+
+    <article class="text-center">
+      <div class="mx-auto size-40 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-lg">
+        <img src="laticia.jpg" alt="Laetitia"
+             class="w-full h-full object-cover">
+      </div>
+
+      <h3 class="mt-4 text-amber-400 font-semibold">Laetitia</h3>
+      <p class="text-neutral-300 font-semibold">Lionnes</p>
+
+      <p class="mt-5 leading-relaxed text-neutral-200">
+        Donne des cours de danse contemporaine et street jazz à la Maison
+        de la Danse depuis 2014. Son parcours débute chez « Artédanse »
+        à Bienne en 2006 à 13 ans, avec une formation d’environ 12h
+        par semaine…
+      </p>
+
+      <!-- <a href="prof.html#laetitia"
+         class="inline-block mt-5 text-sm font-semibold text-neutral-100 hover:text-amber-400 transition-colors">
+        En savoir +
+      </a> -->
+    </article>
+
+  </div>
+</section>
+
+    </main>
+</body>
+<div id="site-footer"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(html => { document.getElementById('site-footer').outerHTML = html; })
+        .catch(err => console.error('Error loading footer:', err));
+</script>
+
+</html>

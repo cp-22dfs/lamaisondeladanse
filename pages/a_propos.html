@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>À propos de nous – La Maison de la Danse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <base href="/">
+</head>
+
+<body class="bg-black text-gray-100">
+
+    <div id="site-header"></div>
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(html => { document.getElementById('site-header').outerHTML = html; })
+            .catch(err => console.error('Error loading header:', err));
+    </script>
+
+    <main>
+        <section class="py-16 bg-neutral-900">
+            <div class="max-w-4xl mx-auto px-4 space-y-6 prose prose-invert">
+                <h1 class="text-4xl font-extrabold text-center">À propos de nous</h1>
+                <p>En 2004, quelques amies, animées par les mêmes passions — la danse et la musique — décident de se
+                    retrouver régulièrement chez l’une et chez l’autre pour les partager. Le groupe s’agrandit et
+                    devient <strong>MELADANSE</strong>.</p>
+                <p>Meladanse est un groupe féminin amateur de danse contemporaine dont les chorégraphies, réalisées
+                    principalement par Mélanie Capelli, s’inspirent de différents styles musicaux (pop, rock, hip‑hop,
+                    électro, classique, etc.) et de rythmes du monde (africain, irlandais, country, tango, etc.).</p>
+                <p>En septembre 2011, deux membres de la troupe Meladanse, Mélanie Capelli‑Geiser et Juliane
+                    Koujoumdjian‑Sommer, s’associent et ouvrent une école de danse à Moutier, à la fois pour les
+                    enfants, les adolescents et les adultes. Alessia Morganti les rejoint en 2013 et devient la
+                    troisième directrice aux côtés de ses deux acolytes.</p>
+                <p>En août 2020, après le départ d’Alessia Morganti, Nathalie Bouquet et Melisa Parziale rejoignent la
+                    direction, et Géraldine Widmer reprend la casquette de coach. En janvier 2021, Cindy Fernandez vient
+                    renforcer l’équipe.</p>
+                <p>En février 2021, notre bien-aimée Juliane s’en va, bien trop tôt, rejoindre les étoiles… C’est
+                    Laetitia Parziale qui vient alors nous soutenir et compléter l’équipe de direction, pour elle, pour
+                    nous et pour vous…</p>
+            </div>
+        </section>
+
+        <section class="py-16 bg-black">
+            <div class="max-w-4xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-lg">
+                    <img src="danse3.jpg" alt="Danse 3" class="w-full h-64 object-cover">
+                </div>
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-lg">
+                    <img src="la-team.jpg" alt="La Team" class="w-full h-64 object-cover">
+                </div>
+                <div class="bg-gray-700 rounded-lg overflow-hidden shadow-lg">
+                    <img src="Partie13-1-2.jpg" alt="Partie 13-1-2" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-neutral-900">
+            <div class="max-w-4xl mx-auto px-4 space-y-6 prose prose-invert">
+                <p>Depuis sa création il y a dix ans, l’école s’est développée et compte environ 150 élèves répartis en
+                    11 groupes. Elle est l’une des plus importantes de la région.</p>
+                <p>Sur des musiques variées et actuelles, tout ce beau monde se trémousse. Les élèves particulièrement
+                    talentueux peuvent être orientés vers des écoles spécialisées.</p>
+                <p>Pour répondre aux nombreuses demandes, Laetitia Parziale a rejoint l’équipe afin de dispenser les
+                    cours de hip‑hop, tandis qu’Ursula Geiser s’occupe désormais d’un groupe dédié aux personnes de plus
+                    de 50 ans. Un peu plus tard, Anne Boegli a renforcé l’équipe des professeures, et Amalia Luscher a
+                    rejoint le groupe pour s’occuper des plus jeunes danseuses.</p>
+                <p>Depuis juillet 2014, l’école loue un local plus spacieux et devient une association à but non
+                    lucratif. Ce nouveau local, situé au 25 rue de Soleure à Moutier, permet de poursuivre cette belle
+                    aventure dans un espace mieux adapté.</p>
+                <p>En avril 2016, Mélanie, Juliane et Alessia obtiennent, après une semaine intensive de formation à
+                    Macolin, le brevet Jeunesse et Sport en tant que professeures de gymnastique et de danse pour les
+                    jeunes (10–20 ans) et les enfants (5–10 ans). En juin 2016, Alessia obtient également la licence de
+                    coach.</p>
+                <p>En 2019, Laetitia Parziale obtient à son tour la formation Jeunesse et Sport en tant que monitrice de
+                    gymnastique et de danse pour les jeunes.</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+<div id="site-footer"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(html => { document.getElementById('site-footer').outerHTML = html; })
+        .catch(err => console.error('Error loading footer:', err));
+</script>
+
+</html>
