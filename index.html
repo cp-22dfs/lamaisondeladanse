@@ -27,8 +27,126 @@
             .catch(err => console.error('Error loading header:', err));
     </script>
 
-    <main>
-        <!-- contenu à venir -->
+    <main class="py-10">
+  <section class="max-w-7xl mx-auto px-4 mb-6">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Cours pour tous âges, spectacles & événements. Découvrez l’énergie de notre communauté.</h1>
+    <p class="text-neutral-300 mt-2">
+      
+    </p>
+  </section>
+
+  <!-- HERO CAROUSEL -->
+  <section class="max-w-6xl mx-auto px-4">
+    <div id="hero" class="relative overflow-hidden rounded-2xl shadow-2xl bg-neutral-800">
+
+      <!-- piste des slides -->
+      <div id="heroTrack" class="flex transition-transform duration-700 ease-out">
+        <!-- 1 -->
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil.jpg" alt="Finale sur scène" class="absolute inset-0 w-full h-full object-cover" loading="eager">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">Spectacle annuel</h2>
+            <p class="text-neutral-200 mt-2">Un moment fort où toutes nos sections se retrouvent sur scène.</p>
+            <a href="galerie.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Voir la galerie
+            </a>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil2.jpg" alt="Cours enfants" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">Cours enfants & ados</h2>
+            <p class="text-neutral-200 mt-2">Éveil, modern’jazz, hip-hop… du fun et de la technique.</p>
+            <a href="evenement.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Prochains événements
+            </a>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="relative w-full shrink-0 aspect-[21/9]">
+          <img src="accueil3.jpeg" alt="Atelier adulte" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute left-6 md:left-10 bottom-6 md:bottom-10 max-w-xl">
+            <h2 class="text-2xl md:text-3xl font-bold">La Maison de la danse, née de Meladanse</h2>
+            <p class="text-neutral-200 mt-2">Depuis 2004, une aventure humaine portée par la passion de la danse et de la musique.</p>
+            <a href="a_propos.html"
+               class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold">
+              Découvrir notre histoire
+            </a>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="prevBtn"
+        class="absolute left-3 top-1/2 -translate-y-1/2 size-9 rounded-full bg-black/45 hover:bg-black/60 text-white grid place-items-center">
+        ‹
+      </button>
+      <button type="button" id="nextBtn"
+        class="absolute right-3 top-1/2 -translate-y-1/2 size-9 rounded-full bg-black/45 hover:bg-black/60 text-white grid place-items-center">
+        ›
+      </button>
+      <div id="dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 1"></button>
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 2"></button>
+        <button class="size-2.5 rounded-full bg-white/40 data-[active=true]:bg-white" aria-label="Aller au slide 3"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // --- Carousel logique ---
+  const track = document.getElementById('heroTrack');
+  const slides = [...track.children];
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const dots = [...document.querySelectorAll('#dots button')];
+  const hero = document.getElementById('hero');
+
+  let i = 0, timer;
+
+  function goTo(idx) {
+    i = (idx + slides.length) % slides.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.forEach((d, k) => d.dataset.active = (k === i));
+  }
+
+  function next(){ goTo(i + 1); }
+  function prev(){ goTo(i - 1); }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+
+  // Auto-play + pause au survol
+  function start(){ timer = setInterval(next, 3000); }
+  function stop(){ clearInterval(timer); }
+  hero.addEventListener('mouseenter', stop);
+  hero.addEventListener('mouseleave', start);
+
+  // Clavier + tactile
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft')  prev();
+  });
+  let startX = null;
+  hero.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  hero.addEventListener('touchend', e => {
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    startX = null;
+  });
+
+  // init
+  goTo(0); start();
+</script>
+
+
     </main>
 </body>
 <div id="site-footer"></div>
