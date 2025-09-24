@@ -18,7 +18,103 @@
       .then(html => { document.getElementById('site-header').outerHTML = html; })
       .catch(err => console.error('Error loading header:', err));
   </script>
+  <main>
+   
+<section class="relative w-full h-[50vh] flex items-center justify-center text-center">
+  <!-- Image de fond -->
+  <img src="../coulisses/7750b6a1-e4e0-4d9a-8188-237597fce29b.jpeg" 
+       alt="Fond comité" 
+       class="absolute inset-0 w-full h-full object-cover object-top">
   
+  <!-- Overlay noir dégradé -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80"></div>
+  
+  <!-- Contenu -->
+  <div class="relative z-10 max-w-4xl px-6">
+    <h1 class="text-4xl md:text-5xl font-extrabold">Le comité</h1>
+    <p class="mt-4 text-neutral-200">
+      Lors des spectacles de l’école, La Maison de la Danse a créé un comité afin de répartir les tâches.
+      Ce comité est composé de :
+    </p>
+    <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+  </div>
+</section>
+
+
+
+<section class="py-14">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 justify-items-center">
+
+    <!-- Rangée 1 -->
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/mela.jpg" alt="Mélanie" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Mélanie</h3>
+      <p class="text-amber-400 font-medium">Fondatrice • Co-directrice • Présidente</p>
+      <p class="mt-3 text-sm text-neutral-300">Chorégraphe • Relations publiques</p>
+    </article>
+
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/cindy.jpeg" alt="Cindy" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Cindy</h3>
+      <p class="text-amber-400 font-medium">Co-directrice • Sponsors</p>
+      <p class="mt-3 text-sm text-neutral-300">Responsable sponsoring & comptabilité</p>
+    </article>
+
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/melissa.jpg" alt="Melisa" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Melisa</h3>
+      <p class="text-amber-400 font-medium">Vice-présidente • Co-directrice</p>
+      <p class="mt-3 text-sm text-neutral-300">Billetterie • Secrétariat</p>
+    </article>
+
+    <!-- Rangée 2 -->
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/laeticia.jpg" alt="Laetitia" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Laetitia</h3>
+      <p class="text-amber-400 font-medium">Co-directrice • Chorégraphe</p>
+      <p class="mt-3 text-sm text-neutral-300">Responsable commission spectacle</p>
+    </article>
+
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/raquel.jpg" alt="Raquel" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Raquel</h3>
+      <p class="text-amber-400 font-medium">Responsable billetterie</p>
+    </article>
+<!-- 7750b6a -->
+    <article class="text-center">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/laurence.jpg" alt="Laurence" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Laurence</h3>
+      <p class="text-amber-400 font-medium">Responsable bar</p>
+    </article>
+
+    <!-- Rangée 3 : 1 seule centrée -->
+    <article class="text-center lg:col-span-3">
+      <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
+        <img src="../comite/barbara.jpg" alt="Barbara" class="w-full h-full object-cover">
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Barbara</h3>
+      <p class="text-amber-400 font-medium">Responsable sponsor</p>
+    </article>
+
+  </div>
+</section>
+
+
+
+
+  </main>
 <div id="site-footer"></div>
   <script>
     fetch('footer.html')
