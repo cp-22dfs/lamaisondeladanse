@@ -1,75 +1,64 @@
-<script src="https://cdn.tailwindcss.com"></script>
+<header class="fixed top-0 left-0 w-full z-50 bg-transparent text-white">
+  <div class="max-w-screen-xl mx-auto flex justify-between items-center px-4 py-4">
+    
+    <a href="pages/index.html" class="flex items-center">
+      <img src="logo.png" alt="La Maison de la Danse" class="h-12 w-auto">
+    </a>
 
-<header class="bg-yellow-600 text-white shadow-md">
-    <div class="max-w-screen-xl mx-auto flex justify-between items-center px-4 py-4">
-        <h1 class="text-lg font-bold">La Maison de la Danse</h1>
+    <nav class="hidden md:flex items-center font-medium h-16">
+      <a href="pages/index.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Accueil</a>
+      <a href="pages/a_propos.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">À propos</a>
+      <a href="pages/manifestation.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Manifestation</a>
+      <a href="pages/evenement.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Événement</a>
+      <a href="pages/comite.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Comité</a>
+      <a href="pages/prof.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Prof</a>
+      <a href="pages/galerie.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Galerie</a>
+      <a href="pages/contact.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Contact</a>
+      <a href="pages/sponsor.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Sponsors</a>
+      <a href="pages/formation.html"
+         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Formation</a>
+    </nav>
 
-        <!-- Menu desktop -->
-        <nav class="hidden md:flex items-center font-medium h-16">
-            <a href="pages/index.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Accueil</a>
-            <a href="pages/a_propos.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                À propos</a>
-            <a href="pages/manifestation.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Manifestation</a>
-            <a href="pages/evenement.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Événement</a>
-            <a href="pages/comite.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Comité</a>
-                <a href="pages/prof.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Prof</a>
-            <a href="pages/galerie.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Galerie</a>
-            <a href="pages/contact.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Contact</a>
-            <a href="pages/sponsor.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Sponsors</a>
-            
-                <a href="pages/formation.html"
-                class="h-full px-4 flex items-center transition duration-150 hover:bg-white/20 hover:text-black">
-                Formation</a>
-        </nav>
+    <button id="burger" class="md:hidden text-3xl focus:outline-none">☰</button>
+  </div>
+
+  <nav id="mobile-menu"
+       class="hidden flex-col bg-black/80 backdrop-blur text-white px-4 py-2 md:hidden">
+    <a href="pages/index.html" class="block px-4 py-2 hover:text-amber-400">Accueil</a>
+    <a href="pages/a_propos.html" class="block px-4 py-2 hover:text-amber-400">À propos</a>
+    <a href="pages/manifestation.html" class="block px-4 py-2 hover:text-amber-400">Manifestation</a>
+    <a href="pages/evenement.html" class="block px-4 py-2 hover:text-amber-400">Événement</a>
+    <a href="pages/comite.html" class="block px-4 py-2 hover:text-amber-400">Comité</a>
+    <a href="pages/galerie.html" class="block px-4 py-2 hover:text-amber-400">Galerie</a>
+    <a href="pages/contact.html" class="block px-4 py-2 hover:text-amber-400">Contact</a>
+
+    <button onclick="toggleSubmenu()" class="w-full text-left px-4 py-2 hover:text-amber-400">
+      Formation
+    </button>
+    <div id="submenu" class="hidden pl-4">
+      <a href="pages/cours.html" class="block px-4 py-2 hover:text-amber-400">Cours</a>
+      <a href="pages/profs.html" class="block px-4 py-2 hover:text-amber-400">Prof / animateur</a>
     </div>
 
-    <!-- Menu mobile -->
-    <nav id="mobile-menu"
-        class="hidden flex-col bg-white text-black dark:bg-neutral-800 dark:text-white px-4 py-2 md:hidden">
-        <a href="pages/index.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Accueil</a>
-        <a href="pages/a_propos.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">À propos</a>
-        <a href="pages/manifestation.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Manifestation</a>
-        <a href="pages/evenement.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Événement</a>
-        <a href="pages/comite.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Comité</a>
-        <a href="pages/galerie.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Galerie</a>
-        <a href="pages/contact.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Contact</a>
-
-        <!-- Sous-menu Formation mobile -->
-        <button onclick="toggleSubmenu()" class="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
-            Formation
-        </button>
-        <div id="submenu" class="hidden pl-4">
-            <a href="pages/cours.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Cours</a>
-            <a href="pages/profs.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Prof / animateur</a>
-        </div>
-
-        <a href="pages/sponsor.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Sponsors</a>
-    </nav>
+    <a href="pages/sponsor.html" class="block px-4 py-2 hover:text-amber-400">Sponsors</a>
+  </nav>
 </header>
 
 <script>
-    document.getElementById('burger').addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-    });
+  document.getElementById('burger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
 
-    function toggleSubmenu() {
-        document.getElementById('submenu').classList.toggle('hidden');
-    }
+  function toggleSubmenu() {
+    document.getElementById('submenu').classList.toggle('hidden');
+  }
 </script>
