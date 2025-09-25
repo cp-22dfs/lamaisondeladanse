@@ -20,32 +20,34 @@
   </script>
   <main>
    
-<section class="relative w-full h-[50vh] flex items-center justify-center text-center">
-  <!-- Image de fond -->
-  <img src="../coulisses/7750b6a1-e4e0-4d9a-8188-237597fce29b.jpeg" 
-       alt="Fond comité" 
-       class="absolute inset-0 w-full h-full object-cover object-top">
-  
-  <!-- Overlay noir dégradé -->
-  <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80"></div>
-  
-  <!-- Contenu -->
-  <div class="relative z-10 max-w-4xl px-6">
-    <h1 class="text-4xl md:text-5xl font-extrabold">Le comité</h1>
-    <p class="mt-4 text-neutral-200">
-      Lors des spectacles de l’école, La Maison de la Danse a créé un comité afin de répartir les tâches.
-      Ce comité est composé de :
-    </p>
-    <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+<section class="relative w-full min-h-[36vh] overflow-hidden">
+  <img
+    src="../coulisses/7750b6a1-e4e0-4d9a-8188-237597fce29b.jpeg"
+    alt="Fond comité"
+    class="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-105" />
+  <div class="absolute inset-0 bg-black/35"></div>
+  <div class="pointer-events-none absolute inset-0
+              bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+  <div class="pointer-events-none absolute inset-0
+              bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+  <div class="relative z-10 grid place-items-center
+              pt-24 md:pt-28 px-6">
+    <div class="max-w-4xl text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Le comité</h1>
+      <p class="mt-4 text-neutral-200/90 leading-relaxed">
+        Lors des spectacles de l’école, La Maison de la Danse a créé un comité afin de répartir les tâches.
+        Ce comité est composé de :
+      </p>
+      <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+    </div>
   </div>
+  <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
 </section>
 
 
 
 <section class="py-14">
   <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 justify-items-center">
-
-    <!-- Rangée 1 -->
     <article class="text-center">
       <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
         <img src="../comite/mela.jpg" alt="Mélanie" class="w-full h-full object-cover">
@@ -72,8 +74,6 @@
       <p class="text-amber-400 font-medium">Vice-présidente • Co-directrice</p>
       <p class="mt-3 text-sm text-neutral-300">Billetterie • Secrétariat</p>
     </article>
-
-    <!-- Rangée 2 -->
     <article class="text-center">
       <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
         <img src="../comite/laeticia.jpg" alt="Laetitia" class="w-full h-full object-cover">
@@ -90,7 +90,6 @@
       <h3 class="mt-4 text-xl font-semibold">Raquel</h3>
       <p class="text-amber-400 font-medium">Responsable billetterie</p>
     </article>
-<!-- 7750b6a -->
     <article class="text-center">
       <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
         <img src="../comite/laurence.jpg" alt="Laurence" class="w-full h-full object-cover">
@@ -98,8 +97,6 @@
       <h3 class="mt-4 text-xl font-semibold">Laurence</h3>
       <p class="text-amber-400 font-medium">Responsable bar</p>
     </article>
-
-    <!-- Rangée 3 : 1 seule centrée -->
     <article class="text-center lg:col-span-3">
       <div class="mx-auto size-48 rounded-full overflow-hidden ring-4 ring-neutral-800 shadow-xl shadow-black/40">
         <img src="../comite/barbara.jpg" alt="Barbara" class="w-full h-full object-cover">
@@ -110,10 +107,6 @@
 
   </div>
 </section>
-
-
-
-
   </main>
 <div id="site-footer"></div>
   <script>
