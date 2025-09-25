@@ -18,7 +18,194 @@
       .then(html => { document.getElementById('site-header').outerHTML = html; })
       .catch(err => console.error('Error loading header:', err));
   </script>
-  
+  <main>
+    <section class="relative w-full min-h-[36vh] overflow-hidden">
+      <img
+        src="../spectacle/IMG_4179.jpeg"
+        alt="Fond galerie"
+        class="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-105" />
+
+      <!-- Overlays -->
+      <div class="absolute inset-0 bg-black/35"></div>
+      <div class="pointer-events-none absolute inset-0
+                  bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-0
+                  bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+
+      <!-- Contenu -->
+      <div class="relative z-10 grid place-items-center pt-24 md:pt-28 px-6">
+        <div class="max-w-4xl text-center">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Galerie</h1>
+          <p class="mt-4 text-neutral-200/90 leading-relaxed">
+            Revivez nos spectacles, ateliers et coulisses à travers une sélection de photos.
+          </p>
+          <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
+    </section>
+  </main>
+
+  <section class="py-12">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="flex flex-wrap items-center gap-2 justify-center">
+      <button data-filter="all"
+        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
+      >Tous</button>
+      <button data-filter="spectacle"
+        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
+      >Spectacle</button>
+      <button data-filter="coulisses"
+        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
+      >Coulisses</button>
+    </div>
+
+    <div id="masonry" class="mt-6 columns-1 sm:columns-2 lg:columns-3 gap-4"></div>
+  </div>
+</section>
+
+<div id="lightbox"
+     class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm">
+  <button id="lbClose"
+          class="absolute top-4 right-4 text-white text-3xl leading-none px-3 py-1 rounded hover:bg-white/10">×</button>
+
+  <button id="lbPrev"
+          class="absolute left-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">‹</button>
+  <button id="lbNext"
+          class="absolute right-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">›</button>
+
+  <img id="lbImg"
+       class="max-h-[88vh] w-auto mx-auto mt-[6vh] rounded-lg shadow-2xl object-contain" alt="">
+</div>
+
+<script>
+  /* ========= helpers de chemin ========= */
+  const PREFIX = "../"; // depuis /pages/ vers la racine
+
+  // supprime ./ ou / en tête, compresse coulisses// et spectacle//
+  function normalizePath(p) {
+    if (!p) return "";
+    let x = p.replace(/^(\.\/|\/)+/, "");
+    x = x.replace(/(coulisses\/)+/g, "coulisses/");
+    x = x.replace(/(spectacle\/)+/g, "spectacle/");
+    return x;
+  }
+  // applique le préfixe pour une page dans /pages/
+  const withPrefix = (p) => PREFIX + normalizePath(p);
+
+  /* ========= état ========= */
+  let items = []; // {src, cat}
+  const mason = document.getElementById("masonry");
+
+  /* ========= boot ========= */
+  async function bootGallery() {
+    try {
+      const res = await fetch("../gallery.json");
+      const data = await res.json();
+
+      // construit la liste + normalisation des chemins
+      const sp = data.spectacle.map(src => ({ src: withPrefix(src), cat: "spectacle" }));
+      const co = data.coulisses.map(src => ({ src: withPrefix(src), cat: "coulisses" }));
+      items = [...sp, ...co];
+
+      // DEBUG : affiche 5 chemins après normalisation
+      console.log("Exemples de chemins utilisés (normalisés) :");
+      items.slice(0, 5).forEach((it, i) => console.log(i + 1, it.src));
+
+      setActive(document.querySelector('[data-filter="all"]'));
+      render("all");
+    } catch (e) {
+      console.error("Erreur de chargement de gallery.json", e);
+    }
+  }
+  bootGallery();
+
+  /* ========= rendu masonry ========= */
+  function render(filter = "all") {
+    mason.innerHTML = "";
+    const data = filter === "all" ? items : items.filter(i => i.cat === filter);
+
+    data.forEach((it) => {
+      const fig = document.createElement("figure");
+      fig.className = "break-inside-avoid mb-4 overflow-hidden rounded-xl bg-white/5 hover:bg-white/10 transition";
+      fig.dataset.index = items.indexOf(it);
+
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.src = it.src;
+      img.alt = it.cat;
+      img.className = "w-full h-auto object-cover hover:opacity-95 transition-transform duration-300 hover:scale-[1.02] cursor-zoom-in";
+
+      img.addEventListener("error", () => {
+        console.warn("Image introuvable :", img.src);
+        img.remove();
+        const ph = document.createElement("div");
+        ph.className = "aspect-[4/3] grid place-items-center text-neutral-400";
+        ph.textContent = "image manquante";
+        fig.appendChild(ph);
+      });
+
+      fig.appendChild(img);
+      mason.appendChild(fig);
+
+      fig.addEventListener("click", () => openLB(fig.dataset.index));
+    });
+  }
+
+  /* ========= filtres ========= */
+  const btns = document.querySelectorAll(".gbtn");
+  function setActive(btn) {
+    btns.forEach(b => b.classList.remove("ring-2","ring-amber-500","bg-white/20"));
+    btn.classList.add("ring-2","ring-amber-500","bg-white/20");
+  }
+  btns.forEach(b => b.addEventListener("click", () => { setActive(b); render(b.dataset.filter); }));
+
+  /* ========= lightbox ========= */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbClose = document.getElementById("lbClose");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+  let i = 0;
+
+  function setLb(iNew) {
+    i = (iNew + items.length) % items.length;
+    lbImg.src = items[i].src;
+  }
+  function openLB(idx) { setLb(Number(idx)); lb.classList.remove("hidden"); }
+  function closeLB(){ lb.classList.add("hidden"); }
+  function next(){ setLb(i + 1); }
+  function prev(){ setLb(i - 1); }
+
+  lbClose.addEventListener("click", closeLB);
+  lbNext.addEventListener("click", next);
+  lbPrev.addEventListener("click", prev);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLB(); });
+
+  window.addEventListener("keydown", (e) => {
+    if (lb.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") prev();
+  });
+
+  // swipe mobile
+  let startX=null;
+  lb.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+  lb.addEventListener("touchend", e => {
+    if (startX===null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+    startX = null;
+  });
+</script>
+
+
+
+
 <div id="site-footer"></div>
   <script>
     fetch('footer.html')
