@@ -3,12 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prof – La Maison de la Danse</title>
-  <script src="https://cdn.tailwindcss.com">
-    
-  </script>
-    <base href="/">
+  <title>Professeurs – La Maison de la Danse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <base href="/">
+  <style>
+    /* Styles pour assurer un alignement correct sans forcer la taille de l'image */
+    .prof-card {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem; /* Espacement entre image et texte */
+        align-items: flex-start; /* Aligne les éléments en haut */
+    }
+    @media (min-width: 768px) {
+        .prof-card {
+            flex-direction: row; /* Met les éléments côte à côte sur desktop */
+        }
+    }
 
+    /* Conteneur de l'image : pas de hauteur fixe, juste une largeur relative et des styles visuels */
+    .prof-image-frame {
+        width: 100%; /* Prend toute la largeur sur mobile */
+        max-width: 384px; /* équivalent de max-w-sm pour une cohérence visuelle */
+        border-radius: 0.5rem; /* rounded-lg */
+        overflow: hidden; 
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4); /* shadow-xl shadow-black/40 */
+        flex-shrink: 0; /* Empêche le conteneur d'image de rétrécir */
+    }
+    /* Largeur par défaut pour TOUTES les images (1/3 sur desktop) */
+    @media (min-width: 768px) {
+        .prof-image-frame {
+            width: 33.333333%; /* md:w-1/3 */
+        }
+    }
+
+    /* Image elle-même : hauteur automatique pour conserver le ratio, largeur à 100% pour remplir le cadre */
+    .prof-image {
+        width: 100%;
+        height: auto; /* C'est LA clé pour conserver le ratio d'origine */
+        display: block; /* Supprime l'espace sous l'image */
+    }
+
+    /* Styles des textes secondaires */
+    .prof-group {
+        font-style: italic;
+    }
+    .prof-profession {
+        color: #fbbf24; /* amber-400 */
+        font-weight: 500; /* font-medium */
+    }
+  </style>
 </head>
 <body class="text-neutral-100 bg-black">
   <div id="site-header"></div>
@@ -16,15 +59,191 @@
     fetch('header.html')
       .then(res => res.text())
       .then(html => { document.getElementById('site-header').outerHTML = html; })
-      .catch(err => console.error('Error loading header:', err));
+      .catch(err => console.error('Erreur lors du chargement de l\'en-tête:', err));
   </script>
-  
-<div id="site-footer"></div>
+
+  <main>
+    <section class="relative w-full min-h-[36vh] overflow-hidden">
+      <img
+        src="../nouvellesphotos/d4faddd1-59b3-4a8b-94e1-62e7a183ab18.JPG"
+        alt="Fond Professeurs"
+        class="absolute inset-0 w-full h-full object-cover object-[50%_20%] scale-100" />
+      <div class="absolute inset-0 bg-black/35"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+      
+      <div class="relative z-10 grid place-items-center
+                   pt-24 md:pt-28 px-6">
+        <div class="max-w-4xl text-center">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Nos professeurs</h1>
+          <p class="mt-4 text-neutral-200/90 leading-relaxed">
+            Découvrez l'équipe passionnée et expérimentée qui vous guidera à travers le monde de la danse.
+            Chacun apporte son expertise et son parcours unique à La Maison de la Danse.
+          </p>
+          <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
+    </section>
+
+    <section class="py-14">
+      <div class="max-w-7xl mx-auto px-6 space-y-20">
+        
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/melanie.jpg" alt="Mélanie" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Mélanie, 1977</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Scorpionnes et Dragonnes</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Assistante socio éducative et auxiliaire de santé.</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Mélanie Capelli, Assistante socio éducative et auxiliaire de santé. Elle fait ses débuts en gymnastique,
+              devient jeune prof de gym et ne découvre la danse qu’à l’adolescence. Elle Intègre un groupe de danse
+              contemporaine, A’postrophe, dirigée à l’époque par Cécile Pauli qui présentera plusieurs spectacles, puis
+              elle suit quelques stages et décide enfin de créer sa propre troupe : Meladanse en 2004, elle réalise
+              un rêve et met sur pied son premier spectacle de danse, «Première » en février 2011, puis en septembre
+              de la même année, réalise un deuxième rêve et ouvre « la Maison de la Danse » en co-direction avec
+              Juliane Kouyoumdjian. Elle devient professeur JS en 2016.
+            </p>
+          </div>
+        </article>
+
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/ursula.jpg" alt="Ursula" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Ursula</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Louves</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Retraitée</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Depuis 1979 monitrice au sein de la Société Gym ELLES de Crémines. Brevet ASGF. Cours de cercle
+              cantonaux: Aérobic, gym Jazz, danses société, danses avec engins, danses populaires. Cours spéciaux
+              cantonaux : fêtes fédéraux, World Gymnaestradas ( représentation grande surface). Concours cantonaux :
+              Aérobic, gym jazz, danses engins. Depuis 2016: Monitrice GGAJB, Aînés FSG. Occasionnellement :
+              danses assis dans maison de retraite.<br><br>
+              Depuis 1980 bisannuel : Chorégraphies danses et mise en scène « Après-midi récréatif « ( mon bébé).
+              Danses, gym, chants, musique. Org. par la gym ELLES.<br><br>
+              C’est en 2018 qu’elle rejoint la Maison de la Danse, pour le plus grand bonheur de rejoindre sa fille, Mélanie.
+            </p>
+          </div>
+        </article>
+
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/anne.jpg" alt="Anne" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Anne, 1980</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Libellules, Pumas, Dragonnes</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Éducatrice de l’enfance</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              A débuté la danse à l’âge de 7 ans chez Babs Merchand en classique, puis a vite changé pour intégrer
+              l’école de danse d’Annick Saunier en contemporain à Moutier. A suivi en parallèle d’autres cours
+              (notamment chez Suzanne Mueller à Bienne), stage et perfectionnement en moderne-jazz classique et
+              contemporain. Mais a vraiment créé son univers à travers ce dernier style lui permettant d’exprimer
+              librement ses émotions.<br><br>
+              « On voit à la démarche de chacun s’il a trouvé sa route. L’homme qui s’approche du but ne marche plus,
+              il danse … » Nietzche<br><br>
+              Alors, dansez !
+            </p>
+          </div>
+        </article>
+
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/leane.jpg" alt="Léane" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Léane</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Lucioles</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Étudiante</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Léane Bouquet, étudiante au gymnase français de Bienne. Elle fait partie des premières élèves
+              inscrites dans notre école.<br><br>
+              Elle commence la danse à l’âge de 5 ans dans le groupe des papillons dirigée par Juliane Kouyoumdjian
+              où elle reste jusqu’en 2020. Puis elle rejoint le groupe des Pumas dirigée par Anne Boegli où elle danse
+              encore. En 2022 elle reprend le groupe des Lucioles.
+            </p>
+          </div>
+        </article>
+
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/alicia.jpg" alt="Alicia" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Alicia</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Coccinelles</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Étudiante</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Alicia Cassella, étudiante au gymnase français de Bienne. Elle fait partie des premières élèves
+              inscrites dans notre école.<br><br>
+              Elle commence la danse à l’âge de 5 ans dans le groupe des Papillons dirigé par Juliane Kouyoumdjian
+              où elle reste jusqu’en 2020. En parallèle, durant 6 mois, elle a participé à des cours de danse classique.
+              Puis elle rejoint le groupe des Pumas dirigé par Anne Boegli où elle danse essentiellement du
+              contemporain.<br><br>
+              En 2024, Alicia devient professeure du groupe des Coccinelles.
+            </p>
+          </div>
+        </article>
+
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/emma.jpg" alt="Emma" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Emma</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Koalas</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Étudiante</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Étudiante au gymnase monolingue de Bienne, la danse est ma passion depuis toute petite. J’ai commencé
+              la danse à 4 ans à la Maison de la danse avec Juliane, Mélanie et Laetitia. Après 10 ans au sein de
+              l’association, j’ai voulu progresser, danser plus et découvrir d’autres types de danse.<br><br>
+              Depuis août 2021 je prends des cours à l’atelier de danse Joëlle Prince à Delémont. Au programme
+              cours de classique, urban dance et moderne jazz avec un cours de renforcement musculaire. Je participe
+              à différents concours en Suisse et à l’étranger. Je fais partie de la compagnie juniors de ATJP depuis 2 ans
+              et je suis stagiaire au Ballet de l’Ambre depuis 1 an.<br><br>
+              En début d’année 2024, mes cours à Delémont me prenaient beaucoup de temps et j’ai dû faire un choix,
+              le cours avec Laetitia n’était plus possible pour moi.<br><br>
+              Quitter la maison de la danse était difficile et c’est pour cette raison que j’ai accepté de donner des cours
+              au groupe des Koalas depuis février 2024. L’expérience du spectacle en tant que prof a été une super
+              aventure. Je suis heureuse de partager ma passion et d’être restée à La Maison de la danse.
+            </p>
+          </div>
+        </article>
+        
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/alessia.jpg" alt="Alessia" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Alessia</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Mésanges</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Étudiante</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Alessia Fernandez, étudiante au gymnase de Bienne. J’ai commencé la danse à l’âge de 4 ans dans
+              le groupe des papillons avec Juliane Kouyoumdjian.<br><br>
+              Depuis la danse n’a jamais quitté mon cœur. Par la suite, j’ai dansé avec Laetitia. Maintenant je danse
+              avec Amalia.<br><br>
+              Et en 2025, je réalise mon rêve d’enfant, en ouvrant le tout nouveau groupe des mésanges.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
   <script>
     fetch('footer.html')
       .then(res => res.text())
       .then(html => { document.getElementById('site-footer').outerHTML = html; })
-      .catch(err => console.error('Error loading footer:', err));
+      .catch(err => console.error('Erreur lors du chargement du pied de page:', err));
   </script>
 </body>
 </html>
