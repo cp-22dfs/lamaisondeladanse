@@ -25,14 +25,12 @@
         alt="Fond galerie"
         class="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-105" />
 
-      <!-- Overlays -->
       <div class="absolute inset-0 bg-black/35"></div>
       <div class="pointer-events-none absolute inset-0
                   bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
       <div class="pointer-events-none absolute inset-0
                   bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
 
-      <!-- Contenu -->
       <div class="relative z-10 grid place-items-center pt-24 md:pt-28 px-6">
         <div class="max-w-4xl text-center">
           <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Galerie</h1>
@@ -81,10 +79,8 @@
 </div>
 
 <script>
-  /* ========= helpers de chemin ========= */
-  const PREFIX = "../"; // depuis /pages/ vers la racine
+  const PREFIX = "../";
 
-  // supprime ./ ou / en tête, compresse coulisses// et spectacle//
   function normalizePath(p) {
     if (!p) return "";
     let x = p.replace(/^(\.\/|\/)+/, "");
@@ -92,25 +88,20 @@
     x = x.replace(/(spectacle\/)+/g, "spectacle/");
     return x;
   }
-  // applique le préfixe pour une page dans /pages/
   const withPrefix = (p) => PREFIX + normalizePath(p);
 
-  /* ========= état ========= */
-  let items = []; // {src, cat}
+  let items = [];
   const mason = document.getElementById("masonry");
 
-  /* ========= boot ========= */
   async function bootGallery() {
     try {
       const res = await fetch("../gallery.json");
       const data = await res.json();
 
-      // construit la liste + normalisation des chemins
       const sp = data.spectacle.map(src => ({ src: withPrefix(src), cat: "spectacle" }));
       const co = data.coulisses.map(src => ({ src: withPrefix(src), cat: "coulisses" }));
       items = [...sp, ...co];
 
-      // DEBUG : affiche 5 chemins après normalisation
       console.log("Exemples de chemins utilisés (normalisés) :");
       items.slice(0, 5).forEach((it, i) => console.log(i + 1, it.src));
 
@@ -122,7 +113,6 @@
   }
   bootGallery();
 
-  /* ========= rendu masonry ========= */
   function render(filter = "all") {
     mason.innerHTML = "";
     const data = filter === "all" ? items : items.filter(i => i.cat === filter);
@@ -155,7 +145,6 @@
     });
   }
 
-  /* ========= filtres ========= */
   const btns = document.querySelectorAll(".gbtn");
   function setActive(btn) {
     btns.forEach(b => b.classList.remove("ring-2","ring-amber-500","bg-white/20"));
@@ -163,7 +152,6 @@
   }
   btns.forEach(b => b.addEventListener("click", () => { setActive(b); render(b.dataset.filter); }));
 
-  /* ========= lightbox ========= */
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
   const lbClose = document.getElementById("lbClose");
@@ -192,7 +180,6 @@
     if (e.key === "ArrowLeft") prev();
   });
 
-  // swipe mobile
   let startX=null;
   lb.addEventListener("touchstart", e => startX = e.touches[0].clientX);
   lb.addEventListener("touchend", e => {
