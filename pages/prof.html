@@ -7,49 +7,44 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <base href="/">
   <style>
-    /* Styles pour assurer un alignement correct sans forcer la taille de l'image */
     .prof-card {
         display: flex;
         flex-direction: column;
-        gap: 2rem; /* Espacement entre image et texte */
-        align-items: flex-start; /* Aligne les éléments en haut */
+        gap: 2rem; 
+        align-items: flex-start; 
     }
     @media (min-width: 768px) {
         .prof-card {
-            flex-direction: row; /* Met les éléments côte à côte sur desktop */
+            flex-direction: row; 
         }
     }
 
-    /* Conteneur de l'image : pas de hauteur fixe, juste une largeur relative et des styles visuels */
     .prof-image-frame {
-        width: 100%; /* Prend toute la largeur sur mobile */
-        max-width: 384px; /* équivalent de max-w-sm pour une cohérence visuelle */
-        border-radius: 0.5rem; /* rounded-lg */
+        width: 100%; 
+        max-width: 450px; 
+        border-radius: 0.5rem; 
         overflow: hidden; 
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4); /* shadow-xl shadow-black/40 */
-        flex-shrink: 0; /* Empêche le conteneur d'image de rétrécir */
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4); 
+        flex-shrink: 0; 
     }
-    /* Largeur par défaut pour TOUTES les images (1/3 sur desktop) */
     @media (min-width: 768px) {
         .prof-image-frame {
-            width: 33.333333%; /* md:w-1/3 */
+            width: 40%; 
         }
     }
 
-    /* Image elle-même : hauteur automatique pour conserver le ratio, largeur à 100% pour remplir le cadre */
     .prof-image {
         width: 100%;
-        height: auto; /* C'est LA clé pour conserver le ratio d'origine */
-        display: block; /* Supprime l'espace sous l'image */
+        height: auto; 
+        display: block; 
     }
 
-    /* Styles des textes secondaires */
     .prof-group {
         font-style: italic;
     }
     .prof-profession {
-        color: #fbbf24; /* amber-400 */
-        font-weight: 500; /* font-medium */
+        color: #fbbf24;
+        font-weight: 500;
     }
   </style>
 </head>
@@ -152,7 +147,23 @@
             </p>
           </div>
         </article>
-
+        <article class="prof-card">
+          <div class="prof-image-frame"> 
+            <img src="../profs/amalia.jpg" alt="Amalia" class="prof-image">
+          </div>
+          <div class="flex-grow text-center md:text-left">
+            <h2 class="text-3xl font-extrabold tracking-tight">Amalia</h2>
+            <h3 class="mt-1 text-xl font-semibold prof-group">Lionnes</h3>
+            <p class="mt-2 prof-profession leading-relaxed text-lg">Patineuse et danseuse</p>
+            <p class="mt-4 text-neutral-300 leading-relaxed text-base">
+              Amalia Chappuis a commencé à danser presque avant de savoir marcher, tant le mouvement a toujours fait partie de sa vie.<br><br>
+               
+              Son parcours artistique débute sur la glace, avec le patinage artistique, qu’elle accompagne depuis toujours de danse classique et contemporaine. 
+              Élève à la Maison de la Danse pendant plusieurs années, elle y a ensuite évolué en tant qu’enseignante, encadrant d’abord les plus jeunes, puis des groupes de jeunes adultes. 
+              Passionnée et investie, Amalia continue d’explorer différentes techniques, notamment le contemporain ainsi que des styles plus expressifs et sensuels, qui nourrissent aujourd’hui sa pratique et sa manière d’enseigner.
+            </p>
+          </div>
+        </article>
         <article class="prof-card">
           <div class="prof-image-frame"> 
             <img src="../profs/leane.jpg" alt="Léane" class="prof-image">
