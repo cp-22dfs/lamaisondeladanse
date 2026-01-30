@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galerie – La Maison de la Danse</title>
-  <script src="https://cdn.tailwindcss.com">
-    
-  </script>
-    <base href="/">
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <base href="/">
 </head>
 <body class="text-neutral-100 bg-black">
   <div id="site-header"></div>
@@ -18,18 +15,18 @@
       .then(html => { document.getElementById('site-header').outerHTML = html; })
       .catch(err => console.error('Error loading header:', err));
   </script>
+
   <main>
     <section class="relative w-full min-h-[36vh] overflow-hidden">
       <img
         src="../spectacle/IMG_4179.jpeg"
         alt="Fond galerie"
         class="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-105" />
-
       <div class="absolute inset-0 bg-black/35"></div>
       <div class="pointer-events-none absolute inset-0
-                  bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+                   bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
       <div class="pointer-events-none absolute inset-0
-                  bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+                   bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
 
       <div class="relative z-10 grid place-items-center pt-24 md:pt-28 px-6">
         <div class="max-w-4xl text-center">
@@ -40,160 +37,117 @@
           <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
         </div>
       </div>
-
       <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
     </section>
   </main>
 
   <section class="py-12">
-  <div class="max-w-6xl mx-auto px-6">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap items-center gap-2 justify-center">
+        <button data-filter="all" class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white">Tous</button>
+        <button data-filter="spectacle" class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white">Spectacle</button>
+        <button data-filter="coulisses" class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white">Coulisses</button>
+      </div>
 
-    <div class="flex flex-wrap items-center gap-2 justify-center">
-      <button data-filter="all"
-        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
-      >Tous</button>
-      <button data-filter="spectacle"
-        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
-      >Spectacle</button>
-      <button data-filter="coulisses"
-        class="gbtn rounded-full px-4 py-2 text-sm bg-white/10 hover:bg-white/20 text-white"
-      >Coulisses</button>
+      <div id="masonry" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
+  </section>
 
-    <div id="masonry" class="mt-6 columns-1 sm:columns-2 lg:columns-3 gap-4"></div>
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm">
+    <button id="lbClose" class="absolute top-4 right-4 text-white text-3xl leading-none px-3 py-1 rounded hover:bg-white/10">×</button>
+    <button id="lbPrev" class="absolute left-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">‹</button>
+    <button id="lbNext" class="absolute right-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">›</button>
+    <img id="lbImg" class="max-h-[88vh] w-auto mx-auto mt-[6vh] rounded-lg shadow-2xl object-contain" alt="">
   </div>
-</section>
 
-<div id="lightbox"
-     class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm">
-  <button id="lbClose"
-          class="absolute top-4 right-4 text-white text-3xl leading-none px-3 py-1 rounded hover:bg-white/10">×</button>
+  <script>
+    const PREFIX = "../";
 
-  <button id="lbPrev"
-          class="absolute left-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">‹</button>
-  <button id="lbNext"
-          class="absolute right-2 top-1/2 -translate-y-1/2 text-white text-3xl px-3 py-1 rounded hover:bg-white/10">›</button>
-
-  <img id="lbImg"
-       class="max-h-[88vh] w-auto mx-auto mt-[6vh] rounded-lg shadow-2xl object-contain" alt="">
-</div>
-
-<script>
-  const PREFIX = "../";
-
-  function normalizePath(p) {
-    if (!p) return "";
-    let x = p.replace(/^(\.\/|\/)+/, "");
-    x = x.replace(/(coulisses\/)+/g, "coulisses/");
-    x = x.replace(/(spectacle\/)+/g, "spectacle/");
-    return x;
-  }
-  const withPrefix = (p) => PREFIX + normalizePath(p);
-
-  let items = [];
-  const mason = document.getElementById("masonry");
-
-  async function bootGallery() {
-    try {
-      const res = await fetch("../gallery.json");
-      const data = await res.json();
-
-      const sp = data.spectacle.map(src => ({ src: withPrefix(src), cat: "spectacle" }));
-      const co = data.coulisses.map(src => ({ src: withPrefix(src), cat: "coulisses" }));
-      items = [...sp, ...co];
-
-      console.log("Exemples de chemins utilisés (normalisés) :");
-      items.slice(0, 5).forEach((it, i) => console.log(i + 1, it.src));
-
-      setActive(document.querySelector('[data-filter="all"]'));
-      render("all");
-    } catch (e) {
-      console.error("Erreur de chargement de gallery.json", e);
+    function normalizePath(p) {
+      if (!p) return "";
+      let x = p.replace(/^(\.\/|\/)+/, "");
+      x = x.replace(/(coulisses\/)+/g, "coulisses/");
+      x = x.replace(/(spectacle\/)+/g, "spectacle/");
+      return x;
     }
-  }
-  bootGallery();
+    const withPrefix = (p) => PREFIX + normalizePath(p);
 
-  function render(filter = "all") {
-    mason.innerHTML = "";
-    const data = filter === "all" ? items : items.filter(i => i.cat === filter);
+    let items = [];
+    const mason = document.getElementById("masonry");
 
-    data.forEach((it) => {
-      const fig = document.createElement("figure");
-      fig.className = "break-inside-avoid mb-4 overflow-hidden rounded-xl bg-white/5 hover:bg-white/10 transition";
-      fig.dataset.index = items.indexOf(it);
+    async function bootGallery() {
+      try {
+        const res = await fetch("../gallery.json");
+        const data = await res.json();
+        const sp = data.spectacle.map(src => ({ src: withPrefix(src), cat: "spectacle" }));
+        const co = data.coulisses.map(src => ({ src: withPrefix(src), cat: "coulisses" }));
+        items = [...sp, ...co];
+        setActive(document.querySelector('[data-filter="all"]'));
+        render("all");
+      } catch (e) {
+        console.error("Erreur de chargement de gallery.json", e);
+      }
+    }
+    bootGallery();
 
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.src = it.src;
-      img.alt = it.cat;
-      img.className = "w-full h-auto object-cover hover:opacity-95 transition-transform duration-300 hover:scale-[1.02] cursor-zoom-in";
+    function render(filter = "all") {
+      mason.innerHTML = "";
+      const filteredData = filter === "all" ? items : items.filter(i => i.cat === filter);
 
-      img.addEventListener("error", () => {
-        console.warn("Image introuvable :", img.src);
-        img.remove();
-        const ph = document.createElement("div");
-        ph.className = "aspect-[4/3] grid place-items-center text-neutral-400";
-        ph.textContent = "image manquante";
-        fig.appendChild(ph);
+      filteredData.forEach((it) => {
+        const fig = document.createElement("figure");
+        // h-64 assure que toutes les boîtes ont la même hauteur pour l'alignement
+        fig.className = "overflow-hidden rounded-xl bg-white/5 hover:bg-white/10 transition h-64";
+        
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src = it.src;
+        img.alt = it.cat;
+        img.className = "w-full h-full object-cover hover:opacity-95 transition-transform duration-300 hover:scale-[1.05] cursor-zoom-in";
+
+        // ACTION : Supprime le bloc complet si l'image est introuvable
+        img.addEventListener("error", () => {
+          fig.remove(); 
+        });
+
+        fig.appendChild(img);
+        mason.appendChild(fig);
+        fig.addEventListener("click", () => openLB(items.indexOf(it)));
       });
+    }
 
-      fig.appendChild(img);
-      mason.appendChild(fig);
+    const btns = document.querySelectorAll(".gbtn");
+    function setActive(btn) {
+      btns.forEach(b => b.classList.remove("ring-2","ring-amber-500","bg-white/20"));
+      btn.classList.add("ring-2","ring-amber-500","bg-white/20");
+    }
+    btns.forEach(b => b.addEventListener("click", () => { setActive(b); render(b.dataset.filter); }));
 
-      fig.addEventListener("click", () => openLB(fig.dataset.index));
-    });
-  }
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    let i = 0;
 
-  const btns = document.querySelectorAll(".gbtn");
-  function setActive(btn) {
-    btns.forEach(b => b.classList.remove("ring-2","ring-amber-500","bg-white/20"));
-    btn.classList.add("ring-2","ring-amber-500","bg-white/20");
-  }
-  btns.forEach(b => b.addEventListener("click", () => { setActive(b); render(b.dataset.filter); }));
+    function setLb(iNew) {
+      i = (iNew + items.length) % items.length;
+      lbImg.src = items[i].src;
+    }
+    function openLB(idx) { setLb(Number(idx)); lb.classList.remove("hidden"); }
+    function closeLB(){ lb.classList.add("hidden"); }
+    
+    document.getElementById("lbClose").onclick = closeLB;
+    document.getElementById("lbNext").onclick = () => setLb(i + 1);
+    document.getElementById("lbPrev").onclick = () => setLb(i - 1);
+    lb.onclick = (e) => { if (e.target === lb) closeLB(); };
 
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lbImg");
-  const lbClose = document.getElementById("lbClose");
-  const lbPrev = document.getElementById("lbPrev");
-  const lbNext = document.getElementById("lbNext");
-  let i = 0;
+    window.onkeydown = (e) => {
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLB();
+      if (e.key === "ArrowRight") setLb(i + 1);
+      if (e.key === "ArrowLeft") setLb(i - 1);
+    };
+  </script>
 
-  function setLb(iNew) {
-    i = (iNew + items.length) % items.length;
-    lbImg.src = items[i].src;
-  }
-  function openLB(idx) { setLb(Number(idx)); lb.classList.remove("hidden"); }
-  function closeLB(){ lb.classList.add("hidden"); }
-  function next(){ setLb(i + 1); }
-  function prev(){ setLb(i - 1); }
-
-  lbClose.addEventListener("click", closeLB);
-  lbNext.addEventListener("click", next);
-  lbPrev.addEventListener("click", prev);
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeLB(); });
-
-  window.addEventListener("keydown", (e) => {
-    if (lb.classList.contains("hidden")) return;
-    if (e.key === "Escape") closeLB();
-    if (e.key === "ArrowRight") next();
-    if (e.key === "ArrowLeft") prev();
-  });
-
-  let startX=null;
-  lb.addEventListener("touchstart", e => startX = e.touches[0].clientX);
-  lb.addEventListener("touchend", e => {
-    if (startX===null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
-    startX = null;
-  });
-</script>
-
-
-
-
-<div id="site-footer"></div>
+  <div id="site-footer"></div>
   <script>
     fetch('footer.html')
       .then(res => res.text())
