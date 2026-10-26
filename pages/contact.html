@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact – La Maison de la Danse</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/tailwind.css">
   <base href="/">
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <link rel="apple-touch-icon" href="assets/icons/favicon.png">
@@ -89,6 +89,10 @@
             </div>
 
             <input type="hidden" name="_subject" value="Contact – La Maison de la Danse">
+
+            <!-- Anti-spam : champ invisible, rempli uniquement par les robots (Formspree rejette le message) -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"
+                   style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
             <button type="submit"
                     class="w-full inline-flex justify-center px-6 py-3 rounded-xl font-semibold
