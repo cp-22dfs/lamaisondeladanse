@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documents – La Maison de la Danse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <base href="/">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.png">
+</head>
+
+<body class="text-neutral-100 bg-black">
+  <div id="site-header"></div>
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-header').outerHTML = html; })
+      .catch(err => console.error('Erreur lors du chargement de l\'en-tête:', err));
+  </script>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative w-full min-h-[36vh] overflow-hidden">
+      <img
+        src="../media/spectacle/IMG_4360.jpeg"
+        alt="La Maison de la Danse"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+      <div class="absolute inset-0 bg-black/45"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+
+      <div class="relative z-10 grid place-items-center pt-24 md:pt-28 px-6">
+        <div class="max-w-4xl text-center">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Documents</h1>
+          <p class="mt-4 text-neutral-200/90 leading-relaxed">
+            Retrouvez et téléchargez ici tous les documents utiles de l'association.
+          </p>
+          <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section class="py-16">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="assets/docs/inscription-adulte.pdf" target="_blank" rel="noopener"
+             class="group bg-neutral-900/50 border border-neutral-800 rounded-2xl p-6 flex flex-col items-center text-center transition hover:border-amber-500/40 hover:bg-neutral-900/80">
+            <svg class="w-12 h-12 text-amber-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h3 class="font-bold text-white">Formulaire d'inscription</h3>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">À compléter pour s'inscrire aux cours de danse.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-amber-500 text-sm font-semibold group-hover:gap-3 transition-all">Télécharger (PDF) →</span>
+          </a>
+
+          <a href="assets/docs/reglement.pdf" target="_blank" rel="noopener"
+             class="group bg-neutral-900/50 border border-neutral-800 rounded-2xl p-6 flex flex-col items-center text-center transition hover:border-amber-500/40 hover:bg-neutral-900/80">
+            <svg class="w-12 h-12 text-amber-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h3 class="font-bold text-white">Règlement</h3>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">Le règlement intérieur de l'école de danse.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-amber-500 text-sm font-semibold group-hover:gap-3 transition-all">Télécharger (PDF) →</span>
+          </a>
+
+          <a href="assets/docs/contrat-sous-location.pdf" target="_blank" rel="noopener"
+             class="group bg-neutral-900/50 border border-neutral-800 rounded-2xl p-6 flex flex-col items-center text-center transition hover:border-amber-500/40 hover:bg-neutral-900/80">
+            <svg class="w-12 h-12 text-amber-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h3 class="font-bold text-white">Contrat de sous-location</h3>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">Pour louer notre salle de danse (cours, stages, autres activités).</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-amber-500 text-sm font-semibold group-hover:gap-3 transition-all">Télécharger (PDF) →</span>
+          </a>
+
+          <a href="assets/docs/sponsoring.pdf" target="_blank" rel="noopener"
+             class="group bg-neutral-900/50 border border-neutral-800 rounded-2xl p-6 flex flex-col items-center text-center transition hover:border-amber-500/40 hover:bg-neutral-900/80">
+            <svg class="w-12 h-12 text-amber-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h3 class="font-bold text-white">Dossier de sponsoring</h3>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">Pour soutenir l'association en tant que sponsor.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-amber-500 text-sm font-semibold group-hover:gap-3 transition-all">Télécharger (PDF) →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-footer').outerHTML = html; })
+      .catch(err => console.error('Erreur lors du chargement du pied de page:', err));
+  </script>
+</body>
+</html>

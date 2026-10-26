@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarifs – La Maison de la Danse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <base href="/">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.png">
+</head>
+
+<body class="text-neutral-100 bg-black">
+  <div id="site-header"></div>
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-header').outerHTML = html; })
+      .catch(err => console.error('Erreur lors du chargement de l\'en-tête:', err));
+  </script>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative w-full min-h-[36vh] overflow-hidden">
+      <img
+        src="../media/spectacle/IMG_4696.jpeg"
+        alt="Cours de danse"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+      <div class="absolute inset-0 bg-black/45"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-0
+                   bg-gradient-to-b from-black/20 via-black/35 to-black/85"></div>
+
+      <div class="relative z-10 grid place-items-center pt-24 md:pt-28 px-6">
+        <div class="max-w-4xl text-center">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Tarifs</h1>
+          <p class="mt-4 text-neutral-200/90 leading-relaxed">
+            Tous nos tarifs s'entendent par semestre. L'année se divise en deux périodes :
+            septembre–janvier et février–juin.
+          </p>
+          <div class="mx-auto mt-6 h-1 w-24 bg-amber-500 rounded-full"></div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-black"></div>
+    </section>
+
+    <!-- TARIFS -->
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Enfants -->
+          <article class="bg-neutral-900/50 border border-amber-500/30 rounded-3xl p-8 shadow-2xl flex flex-col">
+            <span class="self-start px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-bold uppercase tracking-widest rounded-full">Enfants · –18 ans</span>
+            <div class="mt-6">
+              <span class="text-4xl font-black text-white">170.–</span>
+              <span class="text-neutral-400 text-sm"> CHF / semestre</span>
+            </div>
+            <p class="mt-1 text-neutral-400 text-sm">Cours hebdomadaire d'1 heure</p>
+            <div class="mt-6 pt-6 border-t border-neutral-800">
+              <p class="text-amber-500 font-bold uppercase text-[10px] tracking-widest mb-3">Groupes concernés</p>
+              <ul class="space-y-1.5 text-neutral-200 text-sm">
+                <li>Les Lucioles</li>
+                <li>Les Mésanges</li>
+                <li>Les Koalas</li>
+                <li>Les Libellules</li>
+                <li>Les Coccinelles</li>
+                <li>Les Lynx</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Adultes -->
+          <article class="bg-neutral-900/50 border border-neutral-800 rounded-3xl p-8 shadow-2xl flex flex-col">
+            <span class="self-start px-3 py-1 bg-neutral-700/40 border border-neutral-600/40 text-neutral-200 text-xs font-bold uppercase tracking-widest rounded-full">Adultes</span>
+            <div class="mt-6">
+              <span class="text-4xl font-black text-white">195.–</span>
+              <span class="text-neutral-400 text-sm"> CHF / semestre</span>
+            </div>
+            <p class="mt-1 text-neutral-400 text-sm">Cours hebdomadaire d'1 heure</p>
+            <div class="mt-6 pt-6 border-t border-neutral-800">
+              <p class="text-neutral-300 text-sm leading-relaxed">
+                Tarif pour les cours adultes d'une heure.
+              </p>
+            </div>
+          </article>
+
+          <!-- Aînés -->
+          <article class="bg-neutral-900/50 border border-neutral-800 rounded-3xl p-8 shadow-2xl flex flex-col">
+            <span class="self-start px-3 py-1 bg-neutral-700/40 border border-neutral-600/40 text-neutral-200 text-xs font-bold uppercase tracking-widest rounded-full">Aînés</span>
+            <div class="mt-6">
+              <span class="text-4xl font-black text-white">160.–</span>
+              <span class="text-neutral-400 text-sm"> CHF / semestre</span>
+            </div>
+            <p class="mt-1 text-neutral-400 text-sm">Cours hebdomadaire d'1 heure</p>
+            <div class="mt-6 pt-6 border-t border-neutral-800">
+              <p class="text-amber-500 font-bold uppercase text-[10px] tracking-widest mb-3">Groupe concerné</p>
+              <ul class="space-y-1.5 text-neutral-200 text-sm">
+                <li>Les Louves</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Jeunes ados / adultes (1h30) -->
+          <article class="lg:col-span-3 bg-neutral-900/50 border border-amber-500/30 rounded-3xl p-8 md:p-10 shadow-2xl">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div class="md:max-w-md">
+                <span class="inline-block px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-bold uppercase tracking-widest rounded-full">Jeunes ados & adultes · 1h30</span>
+                <h2 class="mt-4 text-2xl font-extrabold text-white">Les Pumas &amp; Les Lionnes</h2>
+                <p class="mt-2 text-neutral-400 text-sm leading-relaxed">
+                  Groupes 17–22 ans environ · cours hebdomadaire d'1 heure 30.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:min-w-[360px]">
+                <div class="bg-black/40 rounded-2xl p-6 border border-neutral-800 text-center">
+                  <span class="text-neutral-400 text-xs font-bold uppercase tracking-widest">Moins de 18 ans</span>
+                  <div class="mt-2 text-3xl font-black text-amber-500">210.–</div>
+                  <span class="text-neutral-500 text-[10px] uppercase tracking-tighter">CHF / semestre</span>
+                </div>
+                <div class="bg-black/40 rounded-2xl p-6 border border-neutral-800 text-center">
+                  <span class="text-neutral-400 text-xs font-bold uppercase tracking-widest">18 ans et plus</span>
+                  <div class="mt-2 text-3xl font-black text-amber-500">235.–</div>
+                  <span class="text-neutral-500 text-[10px] uppercase tracking-tighter">CHF / semestre</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Notes -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-black/40 border border-neutral-800 rounded-2xl p-6">
+            <h3 class="font-bold text-amber-500 mb-2">Réductions familles</h3>
+            <p class="text-neutral-300 text-sm leading-relaxed">
+              Un rabais de 10 % est appliqué pour le 2ᵉ enfant et de 20 % dès le 3ᵉ enfant d'une même famille inscrit aux cours.
+            </p>
+          </div>
+          <div class="bg-black/40 border border-neutral-800 rounded-2xl p-6">
+            <h3 class="font-bold text-amber-500 mb-2">Paiement</h3>
+            <p class="text-neutral-300 text-sm leading-relaxed">
+              Le paiement se fait par semestre, par virement bancaire (fin septembre/mi-octobre et fin février/mi-mars).
+              Les deux premières leçons sont gratuites et sans engagement.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-12 bg-neutral-900/30">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h3 class="text-2xl font-bold">Envie de nous rejoindre ?</h3>
+        <p class="mt-2 text-neutral-400">Venez faire deux cours d'essai gratuits dans le groupe de votre choix.</p>
+        <div class="mt-8">
+          <a href="pages/contact.html" class="inline-block px-8 py-3 bg-amber-500 text-neutral-900 font-bold rounded-xl hover:bg-amber-400 transition-colors">
+            Nous contacter pour s'inscrire
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(html => { document.getElementById('site-footer').outerHTML = html; })
+      .catch(err => console.error('Erreur lors du chargement du pied de page:', err));
+  </script>
+</body>
+</html>

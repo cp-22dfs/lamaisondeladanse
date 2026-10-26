@@ -6,6 +6,8 @@
   <title>Galerie – La Maison de la Danse</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <base href="/">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.png">
 </head>
 <body class="text-neutral-100 bg-black">
   <div id="site-header"></div>
@@ -19,7 +21,7 @@
   <main>
     <section class="relative w-full min-h-[36vh] overflow-hidden">
       <img
-        src="../spectacle/IMG_4179.jpeg"
+        src="../media/spectacle/IMG_4179.jpeg"
         alt="Fond galerie"
         class="absolute inset-0 w-full h-full object-cover object-[50%_25%] scale-105" />
       <div class="absolute inset-0 bg-black/35"></div>
@@ -66,8 +68,9 @@
     function normalizePath(p) {
       if (!p) return "";
       let x = p.replace(/^(\.\/|\/)+/, "");
-      x = x.replace(/(coulisses\/)+/g, "coulisses/");
-      x = x.replace(/(spectacle\/)+/g, "spectacle/");
+      // Idempotent : accepte "spectacle/…", "spectacle/spectacle/…" ou déjà "media/spectacle/…"
+      x = x.replace(/^(media\/)?(coulisses\/)+/, "media/coulisses/");
+      x = x.replace(/^(media\/)?(spectacle\/)+/, "media/spectacle/");
       return x;
     }
     const withPrefix = (p) => PREFIX + normalizePath(p);

@@ -1,61 +1,40 @@
-<header class="fixed top-0 left-0 w-full z-50 bg-transparent text-white">
-  <div class="max-w-screen-xl mx-auto flex justify-between items-center px-4 py-4">
+<header class="fixed top-0 left-0 w-full z-50 bg-black/50 md:bg-transparent backdrop-blur-sm text-white transition-all">
+  <div class="max-w-screen-xl mx-auto flex justify-between items-center px-4 py-4 relative">
     
-    <a href="pages/index.html" class="flex items-center">
-      <img src="logo.png" alt="La Maison de la Danse" class="h-12 w-auto">
+    <a href="index.html" class="flex items-center z-50">
+      <img src="assets/icons/logo.png" alt="La Maison de la Danse" class="h-10 md:h-12 w-auto">
     </a>
 
     <nav class="hidden md:flex items-center font-medium h-16">
-      <a href="pages/index.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Accueil</a>
-      <a href="pages/a_propos.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">À propos</a>
-      <a href="pages/evenement.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Événement</a>
-      <a href="pages/comite.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Comité</a>
-      <a href="pages/prof.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Prof</a>
-      <a href="pages/galerie.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Galerie</a>
-      <a href="pages/contact.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Contact</a>
-      <a href="pages/sponsor.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Sponsors</a>
-      <a href="pages/formation.html"
-         class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Formation</a>
+      <a href="index.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Accueil</a>
+      <a href="pages/a_propos.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">À propos</a>
+      <a href="pages/evenement.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Événement</a>
+      <a href="pages/comite.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Comité</a>
+      <a href="pages/prof.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Professeures</a>
+      <a href="pages/galerie.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Galerie</a>
+      <a href="pages/contact.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Contact</a>
+      <a href="pages/sponsor.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Sponsors</a>
+      <a href="pages/formation.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Formation</a>
+      <a href="pages/tarifs.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Tarifs</a>
+      <a href="pages/documents.html" class="h-full px-4 flex items-center transition duration-150 hover:text-amber-400">Documents</a>
     </nav>
 
-    <button id="burger" class="md:hidden text-3xl focus:outline-none">☰</button>
+    <button id="burger" type="button" aria-label="Ouvrir le menu"
+            onclick="var m=document.getElementById('mobile-menu');m.classList.toggle('hidden');m.classList.toggle('flex');"
+            class="md:hidden text-3xl focus:outline-none z-50">☰</button>
   </div>
 
-  <nav id="mobile-menu"
-       class="hidden flex-col bg-black/80 backdrop-blur text-white px-4 py-2 md:hidden">
-    <a href="pages/index.html" class="block px-4 py-2 hover:text-amber-400">Accueil</a>
-    <a href="pages/a_propos.html" class="block px-4 py-2 hover:text-amber-400">À propos</a>
-    <a href="pages/evenement.html" class="block px-4 py-2 hover:text-amber-400">Événement</a>
-    <a href="pages/comite.html" class="block px-4 py-2 hover:text-amber-400">Comité</a>
-    <a href="pages/galerie.html" class="block px-4 py-2 hover:text-amber-400">Galerie</a>
-    <a href="pages/contact.html" class="block px-4 py-2 hover:text-amber-400">Contact</a>
-
-    <button onclick="toggleSubmenu()" class="w-full text-left px-4 py-2 hover:text-amber-400">
-      Formation
-    </button>
-    <div id="submenu" class="hidden pl-4">
-      <a href="pages/cours.html" class="block px-4 py-2 hover:text-amber-400">Cours</a>
-      <a href="pages/profs.html" class="block px-4 py-2 hover:text-amber-400">Prof / animateur</a>
-    </div>
-
-    <a href="pages/sponsor.html" class="block px-4 py-2 hover:text-amber-400">Sponsors</a>
+  <nav id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-md text-white flex-col md:hidden border-t border-neutral-800 max-h-[80vh] overflow-y-auto">
+    <a href="index.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Accueil</a>
+    <a href="pages/a_propos.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">À propos</a>
+    <a href="pages/evenement.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Événement</a>
+    <a href="pages/comite.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Comité</a>
+    <a href="pages/prof.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Professeures</a>
+    <a href="pages/galerie.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Galerie</a>
+    <a href="pages/contact.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Contact</a>
+    <a href="pages/sponsor.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Sponsors</a>
+    <a href="pages/formation.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Formation</a>
+    <a href="pages/tarifs.html" class="block px-6 py-4 border-b border-neutral-800 hover:text-amber-400">Tarifs</a>
+    <a href="pages/documents.html" class="block px-6 py-4 hover:text-amber-400">Documents</a>
   </nav>
 </header>
-
-<script>
-  document.getElementById('burger').addEventListener('click', () => {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-  });
-
-  function toggleSubmenu() {
-    document.getElementById('submenu').classList.toggle('hidden');
-  }
-</script>
